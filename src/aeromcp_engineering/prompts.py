@@ -12,12 +12,15 @@ def register_prompts(mcp: MCPServer) -> None:
     def preliminary_aircraft_design_analysis(
         weight_n: float, wing_loading_n_m2: float, aspect_ratio: float
     ) -> str:
-        """Guide an agent through preliminary aircraft wing sizing and stall/induced-drag checks."""
+        """Guide an agent through preliminary aircraft wing sizing and \
+stall/induced-drag checks."""
         return (
             f"Perform a preliminary aircraft design analysis for W={weight_n} N, "
             f"W/S={wing_loading_n_m2} N/m^2, AR={aspect_ratio}. "
-            "Use `size_wing_geometry`, `calculate_isa_atmosphere`, `calculate_stall_speed`, "
-            "and `calculate_induced_drag`. Report all results in SI units and state assumptions."
+            "Use `size_wing_geometry`, `calculate_isa_atmosphere`, \
+`calculate_stall_speed`, "
+            "and `calculate_induced_drag`. Report all results in SI units \
+and state assumptions."
         )
 
     @mcp.prompt()
@@ -28,7 +31,8 @@ def register_prompts(mcp: MCPServer) -> None:
         return (
             f"Size a rocket stage for delta_v={delta_v_m_s} m/s, Isp={isp_s} s, "
             f"and final/payload mass={payload_mass_kg} kg. "
-            "Use `calculate_propellant_mass` and `calculate_tsiolkovsky_delta_v` to verify."
+            "Use `calculate_propellant_mass` and \
+`calculate_tsiolkovsky_delta_v` to verify."
         )
 
     @mcp.prompt()
@@ -41,7 +45,8 @@ def register_prompts(mcp: MCPServer) -> None:
         """Guide an agent through converging-diverging nozzle performance analysis."""
         return (
             f"Analyze a converging-diverging nozzle with pc={chamber_pressure_pa} Pa, "
-            f"Tc={chamber_temperature_k} K, At={throat_area_m2} m^2, Ae={exit_area_m2} m^2. "
+            f"Tc={chamber_temperature_k} K, At={throat_area_m2} m^2, \
+Ae={exit_area_m2} m^2. "
             "Use `calculate_cd_nozzle_performance` and `calculate_isentropic_ratios`."
         )
 
@@ -63,7 +68,8 @@ def register_prompts(mcp: MCPServer) -> None:
         """Guide an agent through aircraft climb, glide, and turn performance."""
         return (
             f"Evaluate aircraft performance at V={velocity_m_s} m/s, W={weight_n} N, "
-            f"L/D={lift_to_drag}. Use `calculate_glide_performance` and `calculate_coordinated_turn`."
+            f"L/D={lift_to_drag}. Use `calculate_glide_performance` and \
+`calculate_coordinated_turn`."
         )
 
     @mcp.prompt()
@@ -72,7 +78,8 @@ def register_prompts(mcp: MCPServer) -> None:
     ) -> str:
         """Guide an agent through preliminary structural beam and buckling checks."""
         return (
-            f"Perform preliminary structural checks for load={load_n} N, L={length_m} m, "
+            f"Perform preliminary structural checks for load={load_n} N, \
+L={length_m} m, "
             f"E={youngs_modulus_pa} Pa. Use `calculate_cantilever_deflection`, "
             "`calculate_euler_buckling`, and `calculate_von_mises_stress`."
         )
@@ -84,10 +91,12 @@ def register_prompts(mcp: MCPServer) -> None:
         rotor_radius_m: float,
         battery_energy_wh: float,
     ) -> str:
-        """Guide an agent through multirotor UAV hover power and endurance estimation."""
+        """Guide an agent through multirotor UAV hover power and \
+endurance estimation."""
         return (
             f"Estimate multirotor UAV hover power and endurance for W={weight_n} N, "
-            f"N={num_rotors} rotors of radius {rotor_radius_m} m, battery={battery_energy_wh} Wh. "
+            f"N={num_rotors} rotors of radius {rotor_radius_m} m, \
+battery={battery_energy_wh} Wh. "
             "Use `calculate_isa_atmosphere`, `calculate_multirotor_hover`, and "
             "`estimate_electric_uav_endurance`."
         )

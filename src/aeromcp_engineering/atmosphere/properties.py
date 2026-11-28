@@ -126,7 +126,8 @@ def mach_atmospheric_properties(
 def density_altitude(density_kg_m3: float) -> float:
     """Compute ISA troposphere density altitude (m) for a given air density.
 
-    Valid within the ISA troposphere (0 <= h <= 11,000 m, rho in [0.3639, 1.225] kg/m^3).
+    Valid within the ISA troposphere (0 <= h <= 11,000 m, \
+rho in [0.3639, 1.225] kg/m^3).
     """
     rho = validate_positive(density_kg_m3, "density_kg_m3")
     lapse = -0.0065

@@ -22,7 +22,8 @@ def register_flight_mechanics_tools(mcp: MCPServer) -> None:
 
     @mcp.tool()
     def calculate_coordinated_turn(velocity_m_s: float, bank_angle_rad: float) -> dict:
-        """Calculate coordinated level-turn load factor, turn radius (m), and turn rate (rad/s)."""
+        """Calculate coordinated level-turn load factor, turn radius (m), \
+and turn rate (rad/s)."""
         res = coordinated_turn_performance(velocity_m_s, bank_angle_rad)
         return build_result(
             calculation_name="calculate_coordinated_turn",

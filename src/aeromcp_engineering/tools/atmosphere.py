@@ -18,7 +18,8 @@ def register_atmosphere_tools(mcp: MCPServer) -> None:
 
     @mcp.tool()
     def calculate_isa_atmosphere(altitude_m: float) -> dict:
-        """Calculate U.S. Standard Atmosphere 1976 properties up to 84,852 m geopotential."""
+        """Calculate U.S. Standard Atmosphere 1976 properties up to \
+84,852 m geopotential."""
         res = isa_atmosphere(altitude_m)
         return build_result(
             calculation_name="calculate_isa_atmosphere",
@@ -61,7 +62,8 @@ def register_atmosphere_tools(mcp: MCPServer) -> None:
     def calculate_mach_atmospheric_properties(
         altitude_m: float, velocity_m_s: float
     ) -> dict:
-        """Calculate ISA 1976 properties, Mach number, and dynamic pressure at altitude."""
+        """Calculate ISA 1976 properties, Mach number, and dynamic \
+pressure at altitude."""
         res = mach_atmospheric_properties(altitude_m, velocity_m_s)
         return build_result(
             calculation_name="calculate_mach_atmospheric_properties",

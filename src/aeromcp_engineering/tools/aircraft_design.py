@@ -81,7 +81,8 @@ def register_aircraft_design_tools(mcp: MCPServer) -> None:
         power_draw_w: float,
         propulsion_efficiency: float = 0.75,
     ) -> dict:
-        """Estimate electric UAV endurance (s and hr) from battery energy and power draw."""
+        """Estimate electric UAV endurance (s and hr) from battery energy \
+and power draw."""
         res = electric_uav_endurance(
             battery_energy_wh, usable_fraction, power_draw_w, propulsion_efficiency
         )

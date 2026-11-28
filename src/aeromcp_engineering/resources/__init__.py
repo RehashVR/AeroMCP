@@ -40,7 +40,8 @@ def register_resources(mcp: MCPServer) -> None:
                 "units": "SI",
                 "boundaries": (
                     "Analytical and preliminary-design aerospace engineering models. "
-                    "Not a substitute for CFD, FEA, 6-DOF simulators, or certified avionics."
+                    "Not a substitute for CFD, FEA, 6-DOF simulators, \
+or certified avionics."
                 ),
             },
             indent=2,
@@ -116,15 +117,24 @@ def register_resources(mcp: MCPServer) -> None:
         """Catalog of implemented analytical and numerical models."""
         return json.dumps(
             {
-                "atmosphere": "U.S. Standard Atmosphere 1976 (0 to 84,852 m geopotential)",
-                "compressible_flow": "1D Isentropic, Normal/Oblique Shock, Prandtl-Meyer, Fanno, Rayleigh",
-                "propulsion": "Tsiolkovsky Rocket, Choked/CD Nozzle, Ideal Turbojet, Actuator Disk, Rotor Hover",
-                "astrodynamics": "Keplerian Two-Body, Kepler Solver, COE->ECI, J2 Secular, RK4 Propagator",
-                "flight_mechanics": "Coordinated Turn, Climb/Glide, Breguet Range/Endurance, Static Margin",
-                "structures": "Axial Bar, Euler-Bernoulli Beams, Torsion, Euler Buckling, Von Mises, Pressure Vessel",
-                "thermal": "1D Conduction, Convection, Radiation, Recovery Temp, Sutton-Graves",
-                "gnc": "WGS-84 Geodetic/ECEF, Quaternions/ZYX Euler, Discrete PID, Scalar Kalman",
-                "aircraft_design": "Preliminary Wing Sizing, T/W, P/W, Electric UAV Endurance",
+                "atmosphere": "U.S. Standard Atmosphere 1976 (0 to 84,852 m \
+geopotential)",
+                "compressible_flow": "1D Isentropic, Normal/Oblique Shock, \
+Prandtl-Meyer, Fanno, Rayleigh",
+                "propulsion": "Tsiolkovsky Rocket, Choked/CD Nozzle, Ideal Turbojet, \
+Actuator Disk, Rotor Hover",
+                "astrodynamics": "Keplerian Two-Body, Kepler Solver, COE->ECI, \
+J2 Secular, RK4 Propagator",
+                "flight_mechanics": "Coordinated Turn, Climb/Glide, \
+Breguet Range/Endurance, Static Margin",
+                "structures": "Axial Bar, Euler-Bernoulli Beams, Torsion, \
+Euler Buckling, Von Mises, Pressure Vessel",
+                "thermal": "1D Conduction, Convection, Radiation, \
+Recovery Temp, Sutton-Graves",
+                "gnc": "WGS-84 Geodetic/ECEF, Quaternions/ZYX Euler, \
+Discrete PID, Scalar Kalman",
+                "aircraft_design": "Preliminary Wing Sizing, T/W, P/W, \
+Electric UAV Endurance",
                 "mission_analysis": "1D RK4 Vertical Ascent, Mission Delta-V Budget",
             },
             indent=2,

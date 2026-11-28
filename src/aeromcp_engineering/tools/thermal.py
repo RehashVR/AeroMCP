@@ -135,7 +135,8 @@ def register_thermal_tools(mcp: MCPServer) -> None:
         velocity_m_s: float,
         nose_radius_m: float,
     ) -> dict:
-        """Estimate stagnation-point convective heat flux (W/m^2) via Sutton-Graves correlation."""
+        """Estimate stagnation-point convective heat flux (W/m^2) via \
+Sutton-Graves correlation."""
         q_dot = sutton_graves_stagnation_heat_flux(
             density_kg_m3, velocity_m_s, nose_radius_m
         )

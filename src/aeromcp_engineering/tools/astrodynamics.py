@@ -50,7 +50,8 @@ def register_astrodynamics_tools(mcp: MCPServer) -> None:
 
     @mcp.tool()
     def solve_kepler_equation(mean_anomaly_rad: float, eccentricity: float) -> dict:
-        """Solve Kepler's equation M = E - e*sin(E) for eccentric and true anomaly (rad)."""
+        """Solve Kepler's equation M = E - e*sin(E) for eccentric \
+and true anomaly (rad)."""
         e_anom = solve_kepler_elliptic(mean_anomaly_rad, eccentricity)
         nu = mean_to_true_anomaly(mean_anomaly_rad, eccentricity)
         return build_result(
@@ -75,7 +76,8 @@ def register_astrodynamics_tools(mcp: MCPServer) -> None:
         true_anomaly_rad: float,
         gravitational_parameter_m3_s2: float = MU_EARTH_M3_S2,
     ) -> dict:
-        """Convert classical orbital elements (ECI, rad) to Cartesian position (m) and velocity (m/s)."""
+        """Convert classical orbital elements (ECI, rad) to Cartesian position (m) \
+and velocity (m/s)."""
         res = coe_to_rv(
             semi_major_axis_m,
             eccentricity,
@@ -107,7 +109,8 @@ def register_astrodynamics_tools(mcp: MCPServer) -> None:
         eccentricity: float,
         inclination_rad: float,
     ) -> dict:
-        """Calculate Earth J2 secular rates of RAAN and argument of periapsis (rad/s)."""
+        """Calculate Earth J2 secular rates of RAAN and argument \
+of periapsis (rad/s)."""
         res = j2_secular_rates(semi_major_axis_m, eccentricity, inclination_rad)
         return build_result(
             calculation_name="calculate_j2_perturbations",
@@ -130,7 +133,8 @@ def register_astrodynamics_tools(mcp: MCPServer) -> None:
 
     @mcp.tool()
     def calculate_hyperbolic_c3(v_inf_m_s: float) -> dict:
-        """Calculate characteristic energy C3 (m^2/s^2) from hyperbolic excess speed (m/s)."""
+        """Calculate characteristic energy C3 (m^2/s^2) from hyperbolic \
+excess speed (m/s)."""
         c3 = c3_energy(v_inf_m_s)
         v_inf = hyperbolic_excess_velocity(c3)
         return build_result(

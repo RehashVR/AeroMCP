@@ -107,7 +107,8 @@ def register_structures_tools(mcp: MCPServer) -> None:
         youngs_modulus_pa: float,
         second_moment_of_area_m4: float,
     ) -> dict:
-        """Calculate simply supported beam mid-span deflection (m) under a center load."""
+        """Calculate simply supported beam mid-span deflection (m) under \
+a center load."""
         d = simply_supported_center_deflection(
             center_load_n, length_m, youngs_modulus_pa, second_moment_of_area_m4
         )
@@ -135,7 +136,8 @@ def register_structures_tools(mcp: MCPServer) -> None:
         length_m: float,
         shear_modulus_pa: float,
     ) -> dict:
-        """Calculate circular shaft maximum shear stress (Pa) and angle of twist (rad)."""
+        """Calculate circular shaft maximum shear stress (Pa) and angle \
+of twist (rad)."""
         res = circular_shaft_torsion(
             torque_n_m,
             outer_radius_m,
@@ -214,7 +216,8 @@ def register_structures_tools(mcp: MCPServer) -> None:
     def calculate_pressure_vessel_stress(
         internal_pressure_pa: float, radius_m: float, wall_thickness_m: float
     ) -> dict:
-        """Calculate thin-walled cylindrical pressure-vessel hoop, axial, and Von Mises stresses (Pa)."""
+        """Calculate thin-walled cylindrical pressure-vessel hoop, axial, \
+and Von Mises stresses (Pa)."""
         res = thin_walled_pressure_vessel(
             internal_pressure_pa, radius_m, wall_thickness_m
         )

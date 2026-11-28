@@ -53,7 +53,8 @@ def register_compressible_flow_tools(mcp: MCPServer) -> None:
             results={"area_ratio": ar},
             output_units={"area_ratio": "dimensionless"},
             equations=[
-                "A/A* = (1/M)*((2/(gamma+1))*(1+0.5*(gamma-1)*M^2))^((gamma+1)/(2*(gamma-1)))"
+                "A/A* = (1/M)*((2/(gamma+1))*(1+0.5*(gamma-1)*M^2))\
+^((gamma+1)/(2*(gamma-1)))"
             ],
             assumptions=["Isentropic quasi-1D flow"],
             model="Isentropic area-Mach relation",
@@ -107,7 +108,8 @@ def register_compressible_flow_tools(mcp: MCPServer) -> None:
         branch: str = "weak",
         gamma: float = GAMMA_AIR,
     ) -> dict:
-        """Calculate oblique shock wave angle and downstream properties (weak/strong)."""
+        """Calculate oblique shock wave angle and downstream properties \
+(weak/strong)."""
         res = oblique_shock_relations(
             upstream_mach, deflection_angle_rad, branch, gamma
         )
@@ -141,7 +143,8 @@ def register_compressible_flow_tools(mcp: MCPServer) -> None:
             results={"prandtl_meyer_angle_rad": nu},
             output_units={"prandtl_meyer_angle_rad": "rad"},
             equations=[
-                "nu(M) = sqrt((g+1)/(g-1))*atan(sqrt((g-1)/(g+1)*(M^2-1))) - atan(sqrt(M^2-1))"
+                "nu(M) = sqrt((g+1)/(g-1))*atan(sqrt((g-1)/(g+1)*(M^2-1))) \
+- atan(sqrt(M^2-1))"
             ],
             assumptions=["Isentropic supersonic expansion"],
             model="Prandtl-Meyer function",

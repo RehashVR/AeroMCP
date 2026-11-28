@@ -37,7 +37,8 @@ def simply_supported_center_deflection(
     youngs_modulus_pa: float,
     second_moment_of_area_m4: float,
 ) -> float:
-    """Compute mid-span deflection delta = P*L^3 / (48*E*I) for a simply supported beam (m)."""
+    """Compute mid-span deflection delta = P*L^3 / (48*E*I) \
+for a simply supported beam (m)."""
     p = validate_finite(center_load_n, "center_load_n")
     l_beam = validate_positive(length_m, "length_m")
     e = validate_positive(youngs_modulus_pa, "youngs_modulus_pa")

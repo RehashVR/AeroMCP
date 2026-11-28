@@ -1,4 +1,5 @@
-"""Aerodynamic heating preliminary estimates (stagnation/recovery temperature, Sutton-Graves)."""
+"""Aerodynamic heating preliminary estimates \
+(stagnation/recovery temperature, Sutton-Graves)."""
 
 from __future__ import annotations
 
@@ -38,9 +39,11 @@ def sutton_graves_stagnation_heat_flux(
     nose_radius_m: float,
     sutton_graves_constant: float = 1.7415e-4,
 ) -> float:
-    """Estimate convective stagnation-point heat flux (W/m^2) via Sutton-Graves correlation.
+    """Estimate convective stagnation-point heat flux (W/m^2) via \
+Sutton-Graves correlation.
 
-    Default constant 1.7415e-4 W/(m^2 * (kg/m^3)^0.5 * (m/s)^3 * m^-0.5) is for Earth air.
+    Default constant 1.7415e-4 W/(m^2 * (kg/m^3)^0.5 * (m/s)^3 * m^-0.5) \
+is for Earth air.
     """
     rho = validate_positive(density_kg_m3, "density_kg_m3")
     v = validate_non_negative(velocity_m_s, "velocity_m_s")

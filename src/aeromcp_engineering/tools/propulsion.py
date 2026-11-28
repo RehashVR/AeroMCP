@@ -99,7 +99,8 @@ def register_propulsion_tools(mcp: MCPServer) -> None:
     def calculate_propellant_mass(
         delta_v_m_s: float, isp_s: float, final_mass_kg: float
     ) -> dict:
-        """Calculate required propellant mass (kg) and mass ratio for a target delta-V."""
+        """Calculate required propellant mass (kg) and mass ratio for a \
+target delta-V."""
         res = propellant_mass_from_delta_v(delta_v_m_s, isp_s, final_mass_kg)
         return build_result(
             calculation_name="calculate_propellant_mass",
@@ -150,7 +151,8 @@ def register_propulsion_tools(mcp: MCPServer) -> None:
             results={"mass_flow_kg_s": m_dot},
             output_units={"mass_flow_kg_s": "kg/s"},
             equations=[
-                "m_dot = pc * At * sqrt(gamma / (R*Tc)) * (2/(gamma+1))^((gamma+1)/(2*(gamma-1)))"
+                "m_dot = pc * At * sqrt(gamma / (R*Tc)) * \
+(2/(gamma+1))^((gamma+1)/(2*(gamma-1)))"
             ],
             assumptions=["Isentropic choked throat, ideal gas"],
             model="Choked nozzle mass flow",
@@ -168,7 +170,8 @@ def register_propulsion_tools(mcp: MCPServer) -> None:
         gas_constant_j_kg_k: float = 287.05287,
         nozzle_efficiency: float = 1.0,
     ) -> dict:
-        """Calculate converging-diverging supersonic nozzle exit Mach, pressure, and thrust."""
+        """Calculate converging-diverging supersonic nozzle exit Mach, \
+pressure, and thrust."""
         res = converging_diverging_nozzle(
             chamber_pressure_pa,
             chamber_temperature_k,
@@ -243,7 +246,8 @@ def register_propulsion_tools(mcp: MCPServer) -> None:
         freestream_velocity_m_s: float = 0.0,
         propulsive_efficiency_factor: float = 1.0,
     ) -> dict:
-        """Calculate actuator-disk propeller induced velocity, shaft power (W), and efficiency."""
+        """Calculate actuator-disk propeller induced velocity, shaft power (W), \
+and efficiency."""
         res = actuator_disk_propeller(
             thrust_n,
             disk_area_m2,

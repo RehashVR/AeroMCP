@@ -12,7 +12,8 @@ def coordinated_turn_performance(
     velocity_m_s: float,
     bank_angle_rad: float,
 ) -> dict[str, float]:
-    """Compute coordinated level-turn load factor, turn radius (m), and turn rate (rad/s)."""
+    """Compute coordinated level-turn load factor, turn radius (m), \
+and turn rate (rad/s)."""
     v = validate_positive(velocity_m_s, "velocity_m_s")
     phi = validate_non_negative(abs(bank_angle_rad), "bank_angle_rad")
     if phi >= 0.5 * math.pi:

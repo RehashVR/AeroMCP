@@ -16,7 +16,10 @@ def thin_airfoil_lift_coefficient(
     angle_of_attack_rad: float,
     zero_lift_angle_rad: float = 0.0,
 ) -> float:
-    """Compute theoretical 2D thin-airfoil lift coefficient cl = 2*pi*(alpha - alpha_0)."""
+    """Compute thin-airfoil lift coefficient.
+
+    Equation: cl = 2*pi*(alpha - alpha_0)
+    """
     alpha = validate_finite(angle_of_attack_rad, "angle_of_attack_rad")
     alpha_0 = validate_finite(zero_lift_angle_rad, "zero_lift_angle_rad")
     return 2.0 * math.pi * (alpha - alpha_0)

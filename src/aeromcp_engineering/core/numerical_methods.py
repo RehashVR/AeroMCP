@@ -65,7 +65,8 @@ def bisection(
 
     mid = 0.5 * (lo + hi)
     raise ConvergenceError(
-        f"Bisection did not converge within {max_iter} iterations (residual={func(mid)})."
+        f"Bisection did not converge within {max_iter} iterations \
+(residual={func(mid)})."
     )
 
 
@@ -172,7 +173,8 @@ def rk4_integrate(
 
 
 def solve_linear_system(a: list[list[float]], b: list[float]) -> list[float]:
-    """Solve Ax = b for small dense systems using Gaussian elimination with partial pivoting."""
+    """Solve Ax = b for small dense systems using Gaussian elimination \
+with partial pivoting."""
     n = len(b)
     if len(a) != n or any(len(row) != n for row in a):
         raise ValueError("Matrix A must be square and match length of b.")

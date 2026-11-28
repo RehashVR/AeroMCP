@@ -25,7 +25,8 @@ def electric_uav_endurance(
     power_draw_w: float,
     propulsion_efficiency: float = 0.75,
 ) -> dict[str, float]:
-    """Estimate electric UAV endurance (s and hours) from battery energy and power draw."""
+    """Estimate electric UAV endurance (s and hours) from battery energy \
+and power draw."""
     e_wh = validate_positive(battery_energy_wh, "battery_energy_wh")
     frac = validate_positive(usable_fraction, "usable_fraction")
     if frac > 1.0:
